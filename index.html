@@ -556,45 +556,10 @@
     to{opacity:.7}
   }
 
-  /* ---------- ЧЁРНОЕ НЕЧТО ---------- */
-  .creep{
-    position:fixed;
-    left:0;
-    bottom:0;
-    width:clamp(140px,20vw,250px);
-    z-index:2;
-    pointer-events:none;
-    opacity:0;
-    filter:drop-shadow(0 0 22px rgba(120,74,178,.5)) blur(1.4px);
-    will-change:transform,opacity;
-  }
-  .creep svg{display:block;width:100%;height:auto}
-  .creep.fly{animation:creepFly var(--dur,17s) cubic-bezier(.42,.02,.58,.98) forwards}
-
-  @keyframes creepFly{
-    0%{
-      opacity:0;
-      transform:translate3d(var(--x0,10vw),55vh,0) scale(var(--sc,.95)) rotate(var(--rot0,-6deg));
-    }
-    14%{opacity:var(--peak,.5)}
-    50%{
-      opacity:var(--peak,.5);
-      transform:translate3d(calc(var(--x0,10vw) + var(--dxh,0vw)),-12vh,0)
-                scale(var(--sc,.95)) rotate(var(--rot1,4deg));
-    }
-    84%{opacity:var(--peak,.5)}
-    100%{
-      opacity:0;
-      transform:translate3d(calc(var(--x0,10vw) + var(--dx,0vw)),-125vh,0)
-                scale(var(--sc,.95)) rotate(var(--rot0,-6deg));
-    }
-  }
-
   .wrap{position:relative;z-index:1}
 
   @media (prefers-reduced-motion: reduce){
     .meteor{display:none}
-    .creep{display:none}
     .sky .stars{animation:none;opacity:.35}
   }
 
@@ -609,22 +574,6 @@
 </head>
 <body>
 <div class="sky" aria-hidden="true"><div class="stars"></div></div>
-<div class="creep" aria-hidden="true">
-  <svg viewBox="0 0 120 300" xmlns="http://www.w3.org/2000/svg">
-    <g fill="#06040b">
-      <rect x="42" y="6" width="36" height="42" rx="3"/>
-      <rect x="24" y="54" width="11" height="152" rx="5"/>
-      <rect x="84" y="54" width="11" height="152" rx="5"/>
-      <rect x="46" y="48" width="28" height="96" rx="4"/>
-      <rect x="41" y="142" width="15" height="152" rx="6"/>
-      <rect x="63" y="142" width="15" height="152" rx="6"/>
-    </g>
-    <g fill="#c9a9ff" opacity=".55">
-      <rect x="50" y="24" width="11" height="4" rx="2"/>
-      <rect x="64" y="24" width="11" height="4" rx="2"/>
-    </g>
-  </svg>
-</div>
 <div class="wrap">
 
   <header class="hero">
@@ -784,45 +733,6 @@
       m.style.setProperty('--delay', (-Math.random() * 9).toFixed(2) + 's');
       sky.appendChild(m);
     }
-  })();
-  (function () {
-    var creep = document.querySelector('.creep');
-    if (!creep) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    var rand = function (a, b) { return a + Math.random() * (b - a); };
-
-    function pass() {
-      creep.classList.remove('fly');
-      void creep.offsetWidth;
-
-      var fromLeft = Math.random() < 0.5;
-      var x0 = fromLeft ? rand(4, 22) : rand(58, 80);
-      var dx = fromLeft ? rand(55, 95) : -rand(75, 115);
-
-      creep.style.setProperty('--x0', x0.toFixed(1) + 'vw');
-      creep.style.setProperty('--dx', dx.toFixed(1) + 'vw');
-      creep.style.setProperty('--dxh', (dx / 2).toFixed(1) + 'vw');
-      creep.style.setProperty('--dur', rand(15, 21).toFixed(1) + 's');
-      creep.style.setProperty('--sc', rand(0.85, 1.3).toFixed(2));
-      creep.style.setProperty('--rot0', rand(-8, 8).toFixed(1) + 'deg');
-      creep.style.setProperty('--rot1', rand(-4, 4).toFixed(1) + 'deg');
-      creep.style.setProperty('--peak', rand(0.26, 0.4).toFixed(2));
-      creep.classList.add('fly');
-    }
-
-    function schedule(delay) {
-      setTimeout(function () {
-        pass();
-        schedule(rand(26000, 60000));
-      }, delay);
-    }
-
-    creep.addEventListener('animationend', function () {
-      creep.classList.remove('fly');
-    });
-
-    schedule(rand(6000, 11000));
   })();
   (function () {
     var ipBtn = document.getElementById('copyIp');
